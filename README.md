@@ -183,6 +183,14 @@ Proxy is healthy.
 prox check --local
 ```
 
+临时检查另一个代理，不修改配置文件：
+
+```bash
+prox check --proxy http://192.168.30.211:7890
+```
+
+`--proxy` 只影响这一次检查，地址规则与配置里的 `proxy_url` 相同：不带认证信息的 `http://` URL。
+
 临时指定其他检查地址：
 
 ```bash

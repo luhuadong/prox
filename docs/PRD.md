@@ -454,6 +454,7 @@ State: inactive
 
 ```bash
 prox check
+prox check --proxy <URL>
 prox check --local
 prox check --url <URL>
 prox check --quiet
@@ -473,6 +474,7 @@ prox check --quiet
 
 - `CHECK-01`：检查必须显式使用配置中的代理，不得依赖当前 Shell 是否已启用代理。
 - `CHECK-02`：即使当前状态为 `inactive`，也必须可以执行检查。
+- `CHECK-13`：`--proxy` 只覆盖这一次检查使用的代理地址，不写配置文件，也不修改 Shell 环境。
 - `CHECK-03`：`--local` 只执行配置和端点检查，不访问外网。
 - `CHECK-04`：默认使用 GET 请求访问 `check_url`，不使用 HEAD 请求。
 - `CHECK-05`：默认检查 URL 必须返回极小或空响应体。

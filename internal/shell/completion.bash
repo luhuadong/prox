@@ -53,7 +53,7 @@ _prox_completion() {
             esac
             ;;
         check)
-            mapfile -t COMPREPLY < <(compgen -W '--local --url --quiet --help' -- "$current")
+            mapfile -t COMPREPLY < <(compgen -W '--proxy --local --url --quiet --help' -- "$current")
             ;;
         run)
             if [[ $previous == -- ]]; then

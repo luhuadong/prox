@@ -34,6 +34,7 @@ Commands:
   help                  Print this help
 
 Check options:
+  --proxy URL           Check this proxy instead of the configured one
   --local               Only validate configuration and the proxy endpoint
   --url URL             Override the configured health-check URL
   --quiet               Suppress normal output
@@ -293,6 +294,7 @@ func runCheck(arguments []string, configPath string, stdout, stderr io.Writer) i
 	flags := flag.NewFlagSet("check", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	localOnly := flags.Bool("local", false, "only check the proxy endpoint")
+	proxyOverride := flags.String("proxy", "", "check this proxy instead of the configured one")
 	overrideURL := flags.String("url", "", "override the check URL")
 	quiet := flags.Bool("quiet", false, "suppress normal output")
 	if err := flags.Parse(arguments); err != nil {
@@ -317,6 +319,13 @@ func runCheck(arguments []string, configPath string, stdout, stderr io.Writer) i
 	if err != nil {
 		fmt.Fprintf(stderr, "prox: %v\n", err)
 		return 2
+	}
+	if *proxyOverride != "" {
+		if _, err := config.ParseProxyURL(*proxyOverride); err != nil {
+			fmt.Fprintf(stderr, "prox: invalid --proxy: %v\n", err)
+			return 2
+		}
+		cfg.ProxyURL = *proxyOverride
 	}
 	if !*quiet {
 		fmt.Fprintf(stdout, "Proxy: %s\n\n", cfg.RedactedProxyURL())
@@ -372,7 +381,7 @@ func runCheck(arguments []string, configPath string, stdout, stderr io.Writer) i
 }
 
 func writeCheckUsage(writer io.Writer) {
-	fmt.Fprintln(writer, "Usage: prox check [--local] [--url URL] [--quiet]")
+	fmt.Fprintln(writer, "Usage: prox check [--proxy URL] [--local] [--url URL] [--quiet]")
 }
 
 func writeStep(writer io.Writer, step health.Step) {

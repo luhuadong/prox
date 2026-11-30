@@ -25,4 +25,9 @@ COMP_CWORD=2
 _prox_completion
 [[ "${COMPREPLY[*]}" == --local ]]
 
+COMP_WORDS=(prox check --p)
+COMP_CWORD=2
+_prox_completion
+[[ "${COMPREPLY[*]}" == --proxy ]]
+
 printf 'completion tests passed\n'

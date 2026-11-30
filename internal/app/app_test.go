@@ -103,6 +103,51 @@ func TestCheckLocal(t *testing.T) {
 	}
 }
 
+func TestCheckProxyOverride(t *testing.T) {
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+	code := Run(
+		[]string{"check", "--local", "--proxy", "http://" + listener.Addr().String()},
+		strings.NewReader(""),
+		&stdout,
+		&stderr,
+		"test",
+	)
+	if code != 0 {
+		t.Fatalf("code = %d, stdout = %q, stderr = %q", code, stdout.String(), stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "Proxy: http://"+listener.Addr().String()) {
+		t.Fatalf("stdout = %q", stdout.String())
+	}
+	if !strings.Contains(stdout.String(), "Proxy endpoint is reachable") {
+		t.Fatalf("stdout = %q", stdout.String())
+	}
+}
+
+func TestCheckProxyOverrideRejectsUnsupportedURL(t *testing.T) {
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+	code := Run(
+		[]string{"check", "--proxy", "socks5://127.0.0.1:7890"},
+		strings.NewReader(""),
+		&stdout,
+		&stderr,
+		"test",
+	)
+	if code != 2 {
+		t.Fatalf("code = %d, stdout = %q, stderr = %q", code, stdout.String(), stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "invalid --proxy") {
+		t.Fatalf("stderr = %q", stderr.String())
+	}
+}
+
 func TestConfigCommands(t *testing.T) {
 	configHome := t.TempDir()
 	t.Setenv("XDG_CONFIG_HOME", configHome)
