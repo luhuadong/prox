@@ -1,5 +1,10 @@
 # prox
 
+[![Release](https://img.shields.io/github/v/release/luhuadong/prox)](https://github.com/luhuadong/prox/releases)
+[![License](https://img.shields.io/github/license/luhuadong/prox)](LICENSE)
+[![Go](https://img.shields.io/github/go-mod/go-version/luhuadong/prox)](go.mod)
+[![Platform](https://img.shields.io/badge/platform-Linux-blue)](https://github.com/luhuadong/prox)
+
 ![Proxy environment manager for Linux terminals](./docs/images/prox_cover.png)
 
 `prox` 为 Linux 终端提供一套简单、可靠、可诊断的代理开关。
